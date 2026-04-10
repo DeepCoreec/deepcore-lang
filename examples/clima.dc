@@ -1,0 +1,19 @@
+// clima.dc — App del clima con voz
+// DeepCore Systems · Guayaquil, Ecuador
+
+fn obtener_clima(ciudad: Text) → Map:
+    ai.say("Consultando el clima de {ciudad}...")
+    let resultado: Map = {"ciudad": ciudad, "temp": 25, "desc": "Soleado"}
+    return resultado
+
+fn reportar_clima(ciudad: Text):
+    let clima: Map = obtener_clima(ciudad)
+    let mensaje: Text = "En {ciudad} hay {clima['temp']} grados. {clima['desc']}."
+    ai.say(mensaje)
+
+@voice "¿cómo está el clima?"
+fn clima_voz():
+    let ciudad: Text = ai.ask("¿En qué ciudad?")
+    reportar_clima(ciudad)
+
+reportar_clima("Guayaquil")

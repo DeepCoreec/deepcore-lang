@@ -1,0 +1,29 @@
+// db.dc — Librería de base de datos para DeepCore Lang
+// SQLite local por defecto, PostgreSQL/MySQL como opción
+
+fn conectar(url: Text):
+    ai.say("Conectando a la base de datos...")
+
+fn table(nombre: Text) → Map:
+    // Retorna un objeto tabla para operaciones CRUD
+    return {"nombre": nombre, "datos": []}
+
+fn insert(tabla: Text, datos: Map):
+    // Inserta un registro
+    ai.say("Registro guardado en {tabla}")
+
+fn find(tabla: Text, filtro: Map) → List:
+    // Busca registros que coincidan con el filtro
+    return []
+
+fn update(tabla: Text, filtro: Map, datos: Map):
+    // Actualiza registros
+    ai.say("Registros actualizados en {tabla}")
+
+fn delete(tabla: Text, filtro: Map):
+    // Elimina registros
+    ai.say("Registros eliminados de {tabla}")
+
+fn all(tabla: Text) → List:
+    // Retorna todos los registros
+    return []

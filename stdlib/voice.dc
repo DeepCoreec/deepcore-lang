@@ -1,0 +1,23 @@
+// voice.dc — Librería de voz para DeepCore Lang
+// Integración con el motor de voz bidireccional
+
+fn say(texto: Text):
+    // Aria habla el texto
+    ai.say(texto)
+
+fn listen() → Text:
+    // Escucha del micrófono y retorna texto
+    return voice.listen()
+
+fn language(idioma: Text):
+    // Cambia el idioma del motor de voz
+    voice.language(idioma)
+
+fn on_keyword(keyword: Text, fn_callback):
+    // Ejecuta fn_callback cuando detecta la keyword
+    ai.say("Escuchando keyword: {keyword}")
+
+fn transcribe(archivo: Text) → Text:
+    // Transcribe un archivo de audio a texto
+    ai.say("Transcribiendo {archivo}...")
+    return ""

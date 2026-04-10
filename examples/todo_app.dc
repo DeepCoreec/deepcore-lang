@@ -1,0 +1,123 @@
+// todo_app.dc — Gestor de tareas completo
+// DeepCore Systems · Guayaquil, Ecuador
+
+let tareas: List = []
+let siguiente_id: Int = 1
+
+fn agregar_tarea(titulo: Text, prioridad: Text = "normal"):
+    let tarea: Map = {
+        "id": siguiente_id,
+        "titulo": titulo,
+        "prioridad": prioridad,
+        "completada": False,
+        "fecha": Tiempo.fecha()
+    }
+    tareas.agregar(tarea)
+    siguiente_id += 1
+    ai.say("Tarea '{titulo}' agregada con ID {tarea['id']}")
+
+fn completar_tarea(id: Int):
+    for tarea in tareas:
+        if tarea["id"] == id:
+            tarea["completada"] = True
+            ai.say("Tarea '{tarea['titulo']}' completada!")
+            return
+    ai.say("No encontré la tarea con ID {id}")
+
+fn eliminar_tarea(id: Int):
+    let antes: Int = longitud(tareas)
+    let nuevas: List = [t for t in tareas if t["id"] != id]
+    tareas.limpiar()
+    tareas.extender(nuevas)
+    if longitud(tareas) < antes:
+        ai.say("Tarea {id} eliminada")
+    else:
+        ai.say("No encontré la tarea {id}")
+
+fn listar_tareas(solo_pendientes: Bool = False):
+    UI.titulo("Mis Tareas")
+    let pendientes: Int = 0
+    let completadas: Int = 0
+    for tarea in tareas:
+        if solo_pendientes and tarea["completada"]:
+            continue
+        let estado: Text = "✅" if tarea["completada"] else "⏳"
+        let prioridad_icon: Text = "🔴" if tarea["prioridad"] == "alta" else "🟡" if tarea["prioridad"] == "normal" else "🟢"
+        print("{estado} [{tarea['id']}] {prioridad_icon} {tarea['titulo']} — {tarea['fecha']}")
+        if tarea["completada"]:
+            completadas += 1
+        else:
+            pendientes += 1
+    UI.separador()
+    print("Pendientes: {pendientes} | Completadas: {completadas} | Total: {longitud(tareas)}")
+
+fn buscar_tarea(termino: Text):
+    let encontradas: List = [t for t in tareas if termino.lower() in t["titulo"].lower()]
+    if longitud(encontradas) == 0:
+        ai.say("No encontré tareas con '{termino}'")
+        return
+    ai.say("Encontré {longitud(encontradas)} tarea(s):")
+    for t in encontradas:
+        print("  [{t['id']}] {t['titulo']}")
+
+fn estadisticas():
+    let total: Int = longitud(tareas)
+    if total == 0:
+        ai.say("No hay tareas registradas")
+        return
+    let completadas: Int = longitud([t for t in tareas if t["completada"]])
+    let pendientes: Int = total - completadas
+    let pct: Int = redondear(100 * completadas / total)
+    UI.titulo("Estadísticas")
+    print("Total:      {total}")
+    print("Completadas:{completadas} ({pct}%)")
+    print("Pendientes: {pendientes}")
+    UI.grafico({"Pendientes": pendientes, "Completadas": completadas}, titulo="Estado de tareas")
+
+fn menu_principal():
+    while True:
+        let opcion: Int = UI.menu([
+            "Ver todas las tareas",
+            "Ver solo pendientes",
+            "Agregar tarea",
+            "Completar tarea",
+            "Eliminar tarea",
+            "Buscar tarea",
+            "Estadísticas",
+            "Salir"
+        ], "=== Gestor de Tareas DeepCore ===")
+
+        if opcion == 1:
+            listar_tareas()
+        elif opcion == 2:
+            listar_tareas(solo_pendientes=True)
+        elif opcion == 3:
+            let titulo: Text = entrada("Título de la tarea: ")
+            let prio: Int = UI.menu(["Alta", "Normal", "Baja"], "Prioridad:")
+            let prioridades: List = ["alta", "normal", "baja"]
+            agregar_tarea(titulo, prioridades[prio - 1])
+        elif opcion == 4:
+            let id: Int = entero(entrada("ID de la tarea: "))
+            completar_tarea(id)
+        elif opcion == 5:
+            let id: Int = entero(entrada("ID a eliminar: "))
+            if UI.confirmar("¿Seguro que quieres eliminar la tarea {id}?"):
+                eliminar_tarea(id)
+        elif opcion == 6:
+            let termino: Text = entrada("Buscar: ")
+            buscar_tarea(termino)
+        elif opcion == 7:
+            estadisticas()
+        elif opcion == 8:
+            ai.say("¡Hasta luego! Fuiste productivo hoy.")
+            break
+
+// Inicializar con algunas tareas de ejemplo
+agregar_tarea("Revisar correos", "alta")
+agregar_tarea("Preparar presentación", "alta")
+agregar_tarea("Llamar al cliente", "normal")
+agregar_tarea("Actualizar documentación", "baja")
+completar_tarea(1)
+
+ai.say("¡Bienvenido al gestor de tareas DeepCore!")
+menu_principal()

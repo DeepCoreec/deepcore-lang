@@ -1,0 +1,114 @@
+{
+  "name": "DeepCore Lang",
+  "scopeName": "source.dc",
+  "fileTypes": ["dc"],
+  "patterns": [
+    { "include": "#comments" },
+    { "include": "#strings" },
+    { "include": "#numbers" },
+    { "include": "#keywords" },
+    { "include": "#types" },
+    { "include": "#builtin-modules" },
+    { "include": "#ai-methods" },
+    { "include": "#decorators" },
+    { "include": "#functions" },
+    { "include": "#classes" },
+    { "include": "#operators" },
+    { "include": "#constants" },
+    { "include": "#identifiers" }
+  ],
+  "repository": {
+    "comments": {
+      "patterns": [
+        { "name": "comment.line.double-slash.dc", "match": "//.*$" },
+        { "name": "comment.line.number-sign.dc",  "match": "#.*$" },
+        { "name": "comment.block.dc", "begin": "/\\*", "end": "\\*/" }
+      ]
+    },
+    "strings": {
+      "patterns": [
+        {
+          "name": "string.quoted.triple.double.dc",
+          "begin": "\"\"\"", "end": "\"\"\"",
+          "patterns": [{ "include": "#string-interpolation" }]
+        },
+        {
+          "name": "string.quoted.triple.single.dc",
+          "begin": "'''", "end": "'''",
+          "patterns": [{ "include": "#string-interpolation" }]
+        },
+        {
+          "name": "string.quoted.double.dc",
+          "begin": "\"", "end": "\"",
+          "patterns": [{ "include": "#string-escape" }, { "include": "#string-interpolation" }]
+        },
+        {
+          "name": "string.quoted.single.dc",
+          "begin": "'", "end": "'",
+          "patterns": [{ "include": "#string-escape" }, { "include": "#string-interpolation" }]
+        }
+      ]
+    },
+    "string-escape": {
+      "name": "constant.character.escape.dc",
+      "match": "\\\\[ntr\\\\\"'0]"
+    },
+    "string-interpolation": {
+      "name": "meta.interpolation.dc",
+      "begin": "\\{", "end": "\\}",
+      "beginCaptures": { "0": { "name": "punctuation.definition.template-expression.begin.dc" } },
+      "endCaptures":   { "0": { "name": "punctuation.definition.template-expression.end.dc" } },
+      "patterns": [{ "include": "$self" }]
+    },
+    "numbers": {
+      "patterns": [
+        { "name": "constant.numeric.hex.dc",     "match": "\\b0[xX][0-9a-fA-F_]+\\b" },
+        { "name": "constant.numeric.binary.dc",  "match": "\\b0[bB][01_]+\\b" },
+        { "name": "constant.numeric.float.dc",   "match": "\\b[0-9][0-9_]*\\.[0-9][0-9_]*([eE][+-]?[0-9]+)?\\b" },
+        { "name": "constant.numeric.integer.dc", "match": "\\b[0-9][0-9_]*\\b" }
+      ]
+    },
+    "keywords": {
+      "patterns": [
+        { "name": "keyword.control.dc",     "match": "\\b(if|elif|else|for|while|break|continue|return|pass|try|catch|finally|raise|yield)\\b" },
+        { "name": "keyword.declaration.dc", "match": "\\b(fn|class|app|let|const|async|await|lambda)\\b" },
+        { "name": "keyword.other.dc",       "match": "\\b(use|import|from|as|in|on|global|del)\\b" },
+        { "name": "keyword.operator.logical.dc", "match": "\\b(and|or|not)\\b" },
+        { "name": "keyword.event.dc",       "match": "\\b(start|error|voice)\\b" }
+      ]
+    },
+    "types": {
+      "name": "entity.name.type.dc",
+      "match": "\\b(Text|Int|Float|Bool|List|Map|Void|Any|Funcion|Clase|Modulo|Archivo)\\b"
+    },
+    "builtin-modules": {
+      "name": "support.class.dc",
+      "match": "\\b(Math|Texto|Archivo|JSON|Tiempo|Sistema|Http|UI|DB|Web)\\b"
+    },
+    "ai-methods": {
+      "patterns": [
+        { "name": "support.function.ai.dc", "match": "\\bai\\.(say|ask|complete|explain|fix|optimize|test|chat|deploy|analizar|traducir|resumir|clasificar|generar)\\b" },
+        { "name": "support.variable.ai.dc", "match": "\\b(ai|Aria|voice)\\b" }
+      ]
+    },
+    "decorators": { "name": "entity.name.decorator.dc", "match": "@[a-zA-Z_][a-zA-Z0-9_]*" },
+    "functions": {
+      "patterns": [
+        { "name": "entity.name.function.dc", "match": "(?<=fn\\s)[a-zA-Z_][a-zA-Z0-9_]*" },
+        { "name": "entity.name.function.dc", "match": "[a-zA-Z_][a-zA-Z0-9_]*(?=\\s*\\()" }
+      ]
+    },
+    "classes":    { "name": "entity.name.class.dc",    "match": "(?<=(class|app)\\s)[A-Z][a-zA-Z0-9_]*" },
+    "operators": {
+      "patterns": [
+        { "name": "keyword.operator.assignment.augmented.dc", "match": "(\\+=|-=|\\*=|/=|%=)" },
+        { "name": "keyword.operator.comparison.dc",           "match": "(==|!=|<=|>=|<|>)" },
+        { "name": "keyword.operator.assignment.dc",           "match": "(?<![=!<>])=(?!=)" },
+        { "name": "keyword.operator.arithmetic.dc",           "match": "(\\*\\*|//|[+\\-*/%])" },
+        { "name": "keyword.operator.arrow.dc",                "match": "(→|->)" }
+      ]
+    },
+    "constants": { "name": "constant.language.dc", "match": "\\b(True|False|None|Verdadero|Falso|Nulo|PI|E|INF|NAN)\\b" },
+    "identifiers": { "name": "variable.other.dc",  "match": "\\b[a-zA-Z_][a-zA-Z0-9_]*\\b" }
+  }
+}

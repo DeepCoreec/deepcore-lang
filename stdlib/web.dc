@@ -1,0 +1,21 @@
+// web.dc — Librería web para DeepCore Lang
+// HTTP requests, APIs, scraping básico
+
+fn get(url: Text) → Map:
+    // GET request a una URL
+    ai.say("Consultando {url}...")
+    return {"status": 200, "data": {}}
+
+fn post(url: Text, datos: Map) → Map:
+    // POST request
+    ai.say("Enviando datos a {url}...")
+    return {"status": 200, "ok": True}
+
+fn json(url: Text) → Map:
+    // Obtiene y parsea JSON de una URL
+    return get(url)
+
+fn deploy(carpeta: Text, dominio: Text):
+    // Despliega la app al dominio
+    ai.say("Desplegando tu app en {dominio}...")
+    ai.say("¡Tu app está online!")

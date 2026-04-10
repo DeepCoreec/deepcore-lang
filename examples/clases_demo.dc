@@ -1,0 +1,195 @@
+// clases_demo.dc — Demostración completa de clases y OOP
+// DeepCore Systems · Guayaquil, Ecuador
+
+// ── Clase base ────────────────────────────────────────────────────────────────
+
+class Figura:
+    nombre: Text = "Figura"
+    color:  Text = "negro"
+
+    fn __init__(self, nombre: Text, color: Text = "azul"):
+        self.nombre = nombre
+        self.color  = color
+
+    fn area(self) → Float:
+        return 0.0
+
+    fn perimetro(self) → Float:
+        return 0.0
+
+    fn describir(self):
+        ai.say("{self.nombre} de color {self.color}")
+        print("  Área: {redondear(self.area(), 4)}")
+        print("  Perímetro: {redondear(self.perimetro(), 4)}")
+
+    fn __repr__(self) → Text:
+        return "{self.nombre}(area={redondear(self.area(), 2)})"
+
+
+// ── Clases hijas ──────────────────────────────────────────────────────────────
+
+class Circulo(Figura):
+    radio: Float = 0.0
+
+    fn __init__(self, radio: Float, color: Text = "rojo"):
+        self.radio  = radio
+        self.color  = color
+        self.nombre = "Círculo"
+
+    fn area(self) → Float:
+        return PI * self.radio ** 2
+
+    fn perimetro(self) → Float:
+        return 2 * PI * self.radio
+
+    fn diametro(self) → Float:
+        return self.radio * 2
+
+
+class Rectangulo(Figura):
+    ancho:  Float = 0.0
+    alto:   Float = 0.0
+
+    fn __init__(self, ancho: Float, alto: Float, color: Text = "verde"):
+        self.ancho  = ancho
+        self.alto   = alto
+        self.color  = color
+        self.nombre = "Rectángulo"
+
+    fn area(self) → Float:
+        return self.ancho * self.alto
+
+    fn perimetro(self) → Float:
+        return 2 * (self.ancho + self.alto)
+
+    fn es_cuadrado(self) → Bool:
+        return self.ancho == self.alto
+
+
+class Triangulo(Figura):
+    a: Float = 0.0
+    b: Float = 0.0
+    c: Float = 0.0
+
+    fn __init__(self, a: Float, b: Float, c: Float, color: Text = "amarillo"):
+        self.a     = a
+        self.b     = b
+        self.c     = c
+        self.color = color
+        self.nombre = "Triángulo"
+
+    fn area(self) → Float:
+        let s: Float = (self.a + self.b + self.c) / 2
+        return Math.raiz(s * (s - self.a) * (s - self.b) * (s - self.c))
+
+    fn perimetro(self) → Float:
+        return self.a + self.b + self.c
+
+    fn tipo(self) → Text:
+        if self.a == self.b and self.b == self.c:
+            return "equilátero"
+        elif self.a == self.b or self.b == self.c or self.a == self.c:
+            return "isósceles"
+        else:
+            return "escaleno"
+
+
+// ── Clase con métodos avanzados ───────────────────────────────────────────────
+
+class CuentaBancaria:
+    titular: Text = ""
+    saldo:   Float = 0.0
+    historial: List = []
+
+    fn __init__(self, titular: Text, saldo_inicial: Float = 0.0):
+        self.titular   = titular
+        self.saldo     = saldo_inicial
+        self.historial = []
+        self._registrar("Apertura de cuenta", saldo_inicial)
+
+    fn _registrar(self, descripcion: Text, monto: Float):
+        self.historial.agregar({
+            "fecha": Tiempo.ahora(),
+            "descripcion": descripcion,
+            "monto": monto,
+            "saldo": self.saldo
+        })
+
+    fn depositar(self, monto: Float) → Bool:
+        if monto <= 0:
+            ai.say("El monto debe ser positivo")
+            return False
+        self.saldo += monto
+        self._registrar("Depósito", monto)
+        ai.say("Depósito de ${monto} realizado. Saldo: ${self.saldo}")
+        return True
+
+    fn retirar(self, monto: Float) → Bool:
+        if monto <= 0:
+            ai.say("El monto debe ser positivo")
+            return False
+        if monto > self.saldo:
+            ai.say("Saldo insuficiente. Tienes ${self.saldo}")
+            return False
+        self.saldo -= monto
+        self._registrar("Retiro", -monto)
+        ai.say("Retiro de ${monto} realizado. Saldo: ${self.saldo}")
+        return True
+
+    fn transferir(self, destino, monto: Float) → Bool:
+        if self.retirar(monto):
+            destino.depositar(monto)
+            self._registrar("Transferencia a {destino.titular}", -monto)
+            return True
+        return False
+
+    fn estado_cuenta(self):
+        UI.titulo("Estado de Cuenta — {self.titular}", 2)
+        print("Saldo actual: ${self.saldo}")
+        print("Movimientos:")
+        for mov in self.historial:
+            let signo: Text = "+" if mov["monto"] >= 0 else ""
+            print("  {mov['fecha'][:10]} | {mov['descripcion']:30} | {signo}{mov['monto']}")
+
+
+// ── Demo ──────────────────────────────────────────────────────────────────────
+
+UI.titulo("Demo de Clases en DeepCore Lang")
+
+// Figuras
+let circulo: Circulo   = Circulo(5.0, "rojo")
+let rect: Rectangulo   = Rectangulo(8.0, 4.0, "azul")
+let tri: Triangulo     = Triangulo(3.0, 4.0, 5.0, "verde")
+let cuad: Rectangulo   = Rectangulo(6.0, 6.0, "morado")
+
+UI.titulo("Figuras Geométricas", 2)
+circulo.describir()
+print("  Diámetro: {circulo.diametro()}")
+rect.describir()
+print("  ¿Es cuadrado? {rect.es_cuadrado()}")
+tri.describir()
+print("  Tipo: {tri.tipo()}")
+cuad.describir()
+print("  ¿Es cuadrado? {cuad.es_cuadrado()}")
+
+// Ordenar figuras por área
+let figuras: List = [circulo, rect, tri, cuad]
+let por_area: List = ordenar(figuras, key=lambda f: f.area())
+UI.titulo("Figuras ordenadas por área", 2)
+for f in por_area:
+    print("  {f} — área: {redondear(f.area(), 2)}")
+
+// Banco
+UI.titulo("Sistema Bancario", 2)
+let cuenta1: CuentaBancaria = CuentaBancaria("María García", 1000.0)
+let cuenta2: CuentaBancaria = CuentaBancaria("Juan Pérez", 500.0)
+
+cuenta1.depositar(250.0)
+cuenta1.retirar(100.0)
+cuenta1.transferir(cuenta2, 200.0)
+cuenta2.depositar(50.0)
+
+cuenta1.estado_cuenta()
+cuenta2.estado_cuenta()
+
+ai.say("Clases y OOP funcionando perfectamente en DeepCore Lang.")

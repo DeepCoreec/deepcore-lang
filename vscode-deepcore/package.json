@@ -1,0 +1,94 @@
+{
+  "name": "deepcore-lang",
+  "displayName": "DeepCore Lang",
+  "description": "Soporte oficial para DeepCore Lang (.dc) — syntax highlighting, snippets y Aria AI integrada",
+  "version": "0.1.0",
+  "publisher": "deepcore-systems",
+  "author": "Michael Jordan Pozo Andrade — DeepCore Systems, Guayaquil, Ecuador",
+  "license": "MIT",
+  "repository": { "type": "git", "url": "https://github.com/deepcore-systems/deepcore-lang" },
+  "engines": { "vscode": "^1.85.0" },
+  "categories": ["Programming Languages", "Snippets", "Other"],
+  "icon": "icon.png",
+  "keywords": ["deepcore", "dc", "aria", "ecuador", "voz", "ai"],
+  "activationEvents": ["onLanguage:deepcore"],
+  "main": "./extension.js",
+  "contributes": {
+    "languages": [{
+      "id": "deepcore",
+      "aliases": ["DeepCore Lang", "dc"],
+      "extensions": [".dc"],
+      "configuration": "./language-configuration.json"
+    }],
+    "grammars": [{
+      "language": "deepcore",
+      "scopeName": "source.dc",
+      "path": "./syntaxes/dc.tmLanguage.json"
+    }],
+    "snippets": [{
+      "language": "deepcore",
+      "path": "./snippets/dc.json"
+    }],
+    "commands": [
+      {
+        "command": "deepcore.run",
+        "title": "DC: Ejecutar archivo",
+        "icon": "$(play)"
+      },
+      {
+        "command": "deepcore.compile",
+        "title": "DC: Compilar a Python"
+      },
+      {
+        "command": "deepcore.askAria",
+        "title": "DC: Preguntar a Aria",
+        "icon": "$(comment-discussion)"
+      },
+      {
+        "command": "deepcore.repl",
+        "title": "DC: Abrir REPL"
+      }
+    ],
+    "menus": {
+      "editor/title": [
+        {
+          "command": "deepcore.run",
+          "when": "resourceExtname == .dc",
+          "group": "navigation"
+        }
+      ]
+    },
+    "keybindings": [
+      {
+        "command": "deepcore.run",
+        "key": "F5",
+        "when": "editorTextFocus && resourceExtname == .dc"
+      },
+      {
+        "command": "deepcore.askAria",
+        "key": "ctrl+shift+a",
+        "when": "editorTextFocus && resourceExtname == .dc"
+      }
+    ],
+    "configuration": {
+      "title": "DeepCore Lang",
+      "properties": {
+        "deepcore.apiKey": {
+          "type": "string",
+          "default": "",
+          "description": "API Key para Aria (Claude). Opcional — sin key usa respuestas básicas."
+        },
+        "deepcore.dcPath": {
+          "type": "string",
+          "default": "python dc.py",
+          "description": "Comando para ejecutar el intérprete DC"
+        },
+        "deepcore.voiceEnabled": {
+          "type": "boolean",
+          "default": false,
+          "description": "Activar modo voz al ejecutar"
+        }
+      }
+    }
+  }
+}

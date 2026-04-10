@@ -1,0 +1,189 @@
+// matematicas.dc — Biblioteca matemática completa con IA
+// DeepCore Systems · Guayaquil, Ecuador
+
+// ── Números primos ────────────────────────────────────────────────────────────
+
+fn es_primo(n: Int) → Bool:
+    if n < 2:
+        return False
+    if n == 2:
+        return True
+    if n % 2 == 0:
+        return False
+    let i: Int = 3
+    while i * i <= n:
+        if n % i == 0:
+            return False
+        i += 2
+    return True
+
+fn primos_hasta(limite: Int) → List:
+    return [n for n in rango(2, limite + 1) if es_primo(n)]
+
+fn factores_primos(n: Int) → List:
+    let factores: List = []
+    let d: Int = 2
+    while d * d <= n:
+        while n % d == 0:
+            factores.agregar(d)
+            n = n // d
+        d += 1
+    if n > 1:
+        factores.agregar(n)
+    return factores
+
+// ── Fibonacci ─────────────────────────────────────────────────────────────────
+
+fn fibonacci(n: Int) → Int:
+    if n <= 1:
+        return n
+    let a: Int = 0
+    let b: Int = 1
+    let i: Int = 2
+    while i <= n:
+        let temp: Int = a + b
+        a = b
+        b = temp
+        i += 1
+    return b
+
+fn serie_fibonacci(n: Int) → List:
+    return [fibonacci(i) for i in rango(n)]
+
+// ── Estadísticas ──────────────────────────────────────────────────────────────
+
+fn media(datos: List) → Float:
+    if longitud(datos) == 0:
+        return 0.0
+    return sumar(datos) / longitud(datos)
+
+fn varianza(datos: List) → Float:
+    let m: Float = media(datos)
+    let diffs: List = [(x - m) ** 2 for x in datos]
+    return media(diffs)
+
+fn desviacion_estandar(datos: List) → Float:
+    return Math.raiz(varianza(datos))
+
+fn mediana(datos: List) → Float:
+    let ordenados: List = ordenar(datos)
+    let n: Int = longitud(ordenados)
+    if n % 2 == 0:
+        return (ordenados[n // 2 - 1] + ordenados[n // 2]) / 2.0
+    return decimal(ordenados[n // 2])
+
+fn moda(datos: List) → Any:
+    let conteos: Map = {}
+    for x in datos:
+        let clave: Text = texto(x)
+        if clave in conteos.claves():
+            conteos[clave] += 1
+        else:
+            conteos[clave] = 1
+    let max_count: Int = maximo(conteos.valores())
+    for k in conteos.claves():
+        if conteos[k] == max_count:
+            return k
+    return None
+
+fn rango_datos(datos: List) → Float:
+    return maximo(datos) - minimo(datos)
+
+// ── Álgebra ───────────────────────────────────────────────────────────────────
+
+fn mcd(a: Int, b: Int) → Int:
+    while b != 0:
+        let temp: Int = b
+        b = a % b
+        a = temp
+    return a
+
+fn mcm(a: Int, b: Int) → Int:
+    return absoluto(a * b) // mcd(a, b)
+
+fn potencia_rapida(base: Int, exp: Int, mod: Int = 0) → Int:
+    let result: Int = 1
+    while exp > 0:
+        if exp % 2 == 1:
+            result = result * base
+            if mod > 0:
+                result = result % mod
+        base = base * base
+        if mod > 0:
+            base = base % mod
+        exp = exp // 2
+    return result
+
+// ── Geometría ─────────────────────────────────────────────────────────────────
+
+fn area_circulo(radio: Float) → Float:
+    return PI * radio ** 2
+
+fn perimetro_circulo(radio: Float) → Float:
+    return 2 * PI * radio
+
+fn area_triangulo(base: Float, altura: Float) → Float:
+    return 0.5 * base * altura
+
+fn area_triangulo_lados(a: Float, b: Float, c: Float) → Float:
+    let s: Float = (a + b + c) / 2
+    return Math.raiz(s * (s - a) * (s - b) * (s - c))
+
+fn hipotenusa(a: Float, b: Float) → Float:
+    return Math.raiz(a ** 2 + b ** 2)
+
+fn distancia_puntos(x1: Float, y1: Float, x2: Float, y2: Float) → Float:
+    return Math.raiz((x2 - x1) ** 2 + (y2 - y1) ** 2)
+
+// ── Conversiones ──────────────────────────────────────────────────────────────
+
+fn celsius_a_fahrenheit(c: Float) → Float:
+    return c * 9 / 5 + 32
+
+fn fahrenheit_a_celsius(f: Float) → Float:
+    return (f - 32) * 5 / 9
+
+fn radianes_a_grados(r: Float) → Float:
+    return r * 180 / PI
+
+fn grados_a_radianes(g: Float) → Float:
+    return g * PI / 180
+
+// ── Demo ─────────────────────────────────────────────────────────────────────
+
+UI.titulo("DeepCore Lang — Matemáticas", 1)
+
+// Primos
+let mis_primos: List = primos_hasta(50)
+print("Primos hasta 50: {mis_primos}")
+
+// Fibonacci
+let fib: List = serie_fibonacci(10)
+print("Fibonacci (10): {fib}")
+
+// Estadísticas
+let datos: List = [4, 7, 2, 9, 1, 5, 8, 3, 6, 10, 4, 7]
+UI.titulo("Estadísticas de {datos}", 2)
+print("Media:              {redondear(media(datos), 2)}")
+print("Mediana:            {mediana(datos)}")
+print("Desv. estándar:     {redondear(desviacion_estandar(datos), 2)}")
+print("Mínimo:             {minimo(datos)}")
+print("Máximo:             {maximo(datos)}")
+print("Rango:              {rango_datos(datos)}")
+
+// Geometría
+UI.titulo("Geometría", 2)
+print("Área círculo r=5:   {redondear(area_circulo(5.0), 4)}")
+print("Hipotenusa (3,4):   {hipotenusa(3.0, 4.0)}")
+print("Distancia (0,0)-(3,4): {distancia_puntos(0.0, 0.0, 3.0, 4.0)}")
+
+// Factores
+print("\nFactores primos de 360: {factores_primos(360)}")
+print("MCD(48, 18):        {mcd(48, 18)}")
+print("MCM(12, 18):        {mcm(12, 18)}")
+
+// Temperaturas
+print("\n25°C = {celsius_a_fahrenheit(25.0)}°F")
+print("98.6°F = {redondear(fahrenheit_a_celsius(98.6), 1)}°C")
+
+ai.say("Matemáticas completas. Puedo resolver cualquier problema matemático.")

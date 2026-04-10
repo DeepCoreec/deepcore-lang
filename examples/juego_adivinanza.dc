@@ -1,0 +1,90 @@
+// juego_adivinanza.dc — Juego interactivo con IA
+// DeepCore Systems · Guayaquil, Ecuador
+
+let puntos: Int = 0
+let partidas: Int = 0
+
+fn jugar_ronda(dificultad: Text = "normal"):
+    let limites: Map = {
+        "facil": 50,
+        "normal": 100,
+        "dificil": 500
+    }
+    let max_num: Int = limites.obtener(dificultad, 100)
+    let intentos_max: Int = 7 if dificultad == "normal" else 5 if dificultad == "dificil" else 10
+    let numero: Int = entero(Math.entero_aleatorio(1, max_num))
+    let intentos: Int = 0
+    let ganaste: Bool = False
+
+    ai.say("¡Nuevo juego! Adivina un número entre 1 y {max_num}. Tienes {intentos_max} intentos.")
+
+    while intentos < intentos_max:
+        intentos += 1
+        let restantes: Int = intentos_max - intentos
+
+        try:
+            let entrada_str: Text = entrada("Intento {intentos}/{intentos_max} → Tu número: ")
+            let intento: Int = entero(entrada_str)
+
+            if intento < 1 or intento > max_num:
+                print("  ⚠️  Número fuera de rango (1-{max_num})")
+                intentos -= 1
+                continue
+
+            if intento == numero:
+                ganaste = True
+                break
+            elif intento < numero:
+                let diff: Int = numero - intento
+                let pista: Text = "muy frío 🧊" if diff > max_num / 4 else "frío ❄️" if diff > 10 else "tibio 🌡️" if diff > 3 else "caliente 🔥"
+                print("  ↑ Más alto — {pista} ({restantes} intentos restantes)")
+            else:
+                let diff: Int = intento - numero
+                let pista: Text = "muy frío 🧊" if diff > max_num / 4 else "frío ❄️" if diff > 10 else "tibio 🌡️" if diff > 3 else "caliente 🔥"
+                print("  ↓ Más bajo — {pista} ({restantes} intentos restantes)")
+        catch:
+            print("  ❌ Por favor ingresa un número válido")
+            intentos -= 1
+
+    if ganaste:
+        let bonus: Int = (intentos_max - intentos + 1) * 10
+        puntos += bonus
+        ai.say("¡Felicidades! Adivinaste {numero} en {intentos} intento(s). +{bonus} puntos!")
+    else:
+        ai.say("El número era {numero}. ¡Mejor suerte la próxima vez!")
+
+    partidas += 1
+
+fn mostrar_puntuacion():
+    UI.titulo("Tu Puntuación")
+    print("Partidas jugadas: {partidas}")
+    print("Puntos totales:   {puntos}")
+    if partidas > 0:
+        print("Promedio:         {redondear(decimal(puntos) / partidas, 1)} pts/partida")
+
+fn jugar():
+    ai.say("¡Bienvenido al juego de adivinanza de DeepCore!")
+
+    while True:
+        let opcion: Int = UI.menu([
+            "Jugar (Normal - 1 a 100)",
+            "Jugar Fácil (1 a 50)",
+            "Jugar Difícil (1 a 500)",
+            "Ver puntuación",
+            "Salir"
+        ], "🎮 JUEGO DE ADIVINANZA")
+
+        if opcion == 1:
+            jugar_ronda("normal")
+        elif opcion == 2:
+            jugar_ronda("facil")
+        elif opcion == 3:
+            jugar_ronda("dificil")
+        elif opcion == 4:
+            mostrar_puntuacion()
+        elif opcion == 5:
+            mostrar_puntuacion()
+            ai.say("¡Gracias por jugar! Hasta pronto.")
+            break
+
+jugar()

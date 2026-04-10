@@ -1,0 +1,37 @@
+// inventario.dc — App de inventario completa
+// DeepCore Systems · Guayaquil, Ecuador
+
+app Inventario @target(web, desktop):
+    use DB.table("productos")
+    use UI.table, UI.form
+
+    let productos: List = []
+
+    fn agregar(nombre: Text, cantidad: Int, precio: Float):
+        let producto: Map = {"nombre": nombre, "cantidad": cantidad, "precio": precio}
+        DB.insert(nombre, cantidad)
+        ai.say("Producto {nombre} agregado exitosamente")
+
+    fn listar():
+        UI.table(productos)
+        ai.say("Mostrando {len(productos)} productos")
+
+    fn buscar(nombre: Text):
+        ai.say("Buscando {nombre} en el inventario...")
+
+    fn calcular_total() → Float:
+        let total: Float = 0.0
+        for p in productos:
+            total = total + p["precio"]
+        return total
+
+    on start():
+        ai.say("Inventario iniciado. Di comandos de voz para gestionar productos.")
+        agregar("Laptop", 5, 899.99)
+        agregar("Mouse", 20, 15.50)
+        agregar("Teclado", 15, 35.00)
+        listar()
+
+    on error:
+        ai.explain(error)
+        ai.fix()

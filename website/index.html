@@ -1,0 +1,245 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>DeepCore Lang — El lenguaje del futuro</title>
+<link rel="stylesheet" href="style.css">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <div class="nav-inner">
+    <div class="nav-brand">Deep<span>Core</span> Lang</div>
+    <div class="nav-links">
+      <a href="#features">Características</a>
+      <a href="#demo">Demo</a>
+      <a href="#install">Instalar</a>
+      <a href="#docs">Docs</a>
+    </div>
+    <a href="#install" class="nav-cta">Descargar gratis</a>
+  </div>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-badge">🇪🇨 Hecho en Ecuador · Open Source MIT</div>
+  <h1>Deep<em>Core</em> Lang</h1>
+  <p class="hero-sub">El primer lenguaje de programación con IA y voz bidireccional integradas.<br>Habla, programa, despliega — sin barreras.</p>
+  <div class="hero-btns">
+    <a href="#install" class="btn-primary">⬇ Descargar gratis</a>
+    <a href="#demo" class="btn-secondary">▶ Ver demo</a>
+    <a href="https://github.com/deepcore-systems/deepcore-lang" class="btn-ghost">GitHub</a>
+  </div>
+  <div class="hero-badges">
+    <span class="badge badge-pink">Open Source · MIT</span>
+    <span class="badge badge-indigo">Aria Engine</span>
+    <span class="badge badge-green">Voz bidireccional</span>
+    <span class="badge badge-purple">Sin conocimiento previo</span>
+    <span class="badge badge-amber">Multi-plataforma</span>
+  </div>
+</section>
+
+<!-- CÓDIGO DEMO HERO -->
+<section class="code-hero">
+  <div class="code-window">
+    <div class="code-hdr">
+      <div class="dots"><span class="dot r"></span><span class="dot y"></span><span class="dot g"></span></div>
+      <span class="code-fname">inventario.dc — DeepCore Lang</span>
+      <span class="code-badge">v0.1.0</span>
+    </div>
+    <pre class="code-body"><span class="cm">// Habla y DeepCore escucha</span>
+<span class="dv">@voice</span> <span class="ds">"quiero una app de inventario"</span>
+
+<span class="kw">app</span> <span class="fn">Inventario</span> <span class="kw">@target</span>(web, desktop, mobile):
+  <span class="kw">use</span> <span class="tp">DB</span>.table(<span class="ds">"productos"</span>)
+  <span class="kw">use</span> <span class="tp">UI</span>.table, <span class="tp">UI</span>.form
+
+  <span class="kw">fn</span> <span class="fn">agregar</span>(<span class="tp">nombre</span>: <span class="tp">Text</span>, <span class="tp">cantidad</span>: <span class="tp">Int</span>):
+    <span class="tp">DB</span>.insert(nombre, cantidad)
+    <span class="ai">ai.say</span>(<span class="ds">"Producto {nombre} agregado"</span>)
+
+  <span class="kw">on</span> error: <span class="ai">ai.explain</span>(error) <span class="kw">→</span> <span class="ai">ai.fix</span>()
+
+<span class="cm">// Publicar con una palabra</span>
+<span class="dv">@voice</span> <span class="ds">"publica mi app"</span> <span class="kw">→</span> <span class="ai">ai.deploy</span>()</pre>
+  </div>
+</section>
+
+<!-- DEMO INTERACTIVA -->
+<section class="section" id="demo">
+  <div class="section-label">Demo interactiva</div>
+  <h2>Prueba DeepCore Lang ahora</h2>
+  <p class="section-sub">Escribe código DC o elige un ejemplo. Ejecuta en el navegador.</p>
+
+  <div class="demo-container">
+    <div class="demo-sidebar">
+      <div class="demo-label">Ejemplos</div>
+      <button class="demo-ex active" onclick="loadExample('hello')">Hola mundo</button>
+      <button class="demo-ex" onclick="loadExample('calc')">Calculadora</button>
+      <button class="demo-ex" onclick="loadExample('inventario')">Inventario</button>
+      <button class="demo-ex" onclick="loadExample('clima')">App del clima</button>
+    </div>
+    <div class="demo-editor-wrap">
+      <div class="demo-editor-hdr">
+        <span>Editor DeepCore Lang</span>
+        <button class="btn-run" onclick="runCode()">▶ Ejecutar</button>
+      </div>
+      <textarea class="demo-editor" id="editor" spellcheck="false"></textarea>
+    </div>
+    <div class="demo-output-wrap">
+      <div class="demo-editor-hdr">
+        <span>🤖 Salida</span>
+        <button class="btn-clear" onclick="clearOutput()">Limpiar</button>
+      </div>
+      <div class="demo-output" id="output">
+        <span class="out-aria">🤖 Aria: ¡Listo! Escribe código DC y presiona Ejecutar.</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CARACTERÍSTICAS -->
+<section class="section" id="features">
+  <div class="section-label">8 innovaciones</div>
+  <h2>Lo que hace único a DeepCore Lang</h2>
+
+  <div class="features-grid">
+    <div class="feat-card feat-pink">
+      <div class="feat-icon">🎙</div>
+      <h3>Voz bidireccional real</h3>
+      <p>Hablas, DeepCore escucha. Aria responde en voz con explicaciones en español. 50+ idiomas.</p>
+      <div class="feat-tags"><span>Whisper ASR</span><span>TTS nativo</span></div>
+    </div>
+    <div class="feat-card feat-indigo">
+      <div class="feat-icon">🤖</div>
+      <h3>Aria Engine</h3>
+      <p>IA integrada que completa código, explica errores, optimiza funciones y genera tests automáticos.</p>
+      <div class="feat-tags"><span>ai.complete()</span><span>ai.fix()</span></div>
+    </div>
+    <div class="feat-card feat-green">
+      <div class="feat-icon">🚀</div>
+      <h3>Deploy con voz</h3>
+      <p>Di "publica mi app" y DeepCore la despliega automáticamente con dominio y CDN global.</p>
+      <div class="feat-tags"><span>ai.deploy()</span><span>Auto-CDN</span></div>
+    </div>
+    <div class="feat-card feat-amber">
+      <div class="feat-icon">🧪</div>
+      <h3>Auto-testing IA</h3>
+      <p>Aria genera pruebas, detecta bugs y los explica en español antes de que tú los encuentres.</p>
+      <div class="feat-tags"><span>ai.test()</span><span>Zero bugs</span></div>
+    </div>
+    <div class="feat-card feat-pink">
+      <div class="feat-icon">🌐</div>
+      <h3>Multi-plataforma</h3>
+      <p>Un mismo código corre en web, desktop y mobile con @target(web, desktop, mobile).</p>
+      <div class="feat-tags"><span>Web</span><span>Desktop</span><span>Mobile</span></div>
+    </div>
+    <div class="feat-card feat-purple">
+      <div class="feat-icon">📚</div>
+      <h3>Aprende de ti</h3>
+      <p>Aria memoriza tu estilo y errores frecuentes. Se vuelve más inteligente con cada proyecto.</p>
+      <div class="feat-tags"><span>Adaptativo</span><span>Memoria</span></div>
+    </div>
+    <div class="feat-card feat-indigo">
+      <div class="feat-icon">🎮</div>
+      <h3>Gamificación</h3>
+      <p>XP, niveles, logros y retos diarios. Aprender a programar se vuelve adictivo.</p>
+      <div class="feat-tags"><span>XP & niveles</span><span>Mentor IA</span></div>
+    </div>
+    <div class="feat-card feat-green">
+      <div class="feat-icon">🔗</div>
+      <h3>Fusión con Claude Code</h3>
+      <p>VS Code extension + MCP server oficial. El IDE del futuro ya existe.</p>
+      <div class="feat-tags"><span>VS Code</span><span>MCP</span></div>
+    </div>
+  </div>
+</section>
+
+<!-- INSTALACIÓN -->
+<section class="section" id="install">
+  <div class="section-label">Instalación</div>
+  <h2>En 3 pasos</h2>
+
+  <div class="install-steps">
+    <div class="install-step">
+      <div class="step-num">1</div>
+      <div class="step-body">
+        <h4>Instalar con pip</h4>
+        <div class="code-inline">
+          <code>pip install deepcore-lang</code>
+          <button onclick="copy('pip install deepcore-lang')">Copiar</button>
+        </div>
+      </div>
+    </div>
+    <div class="install-step">
+      <div class="step-num">2</div>
+      <div class="step-body">
+        <h4>Crear tu primera app</h4>
+        <div class="code-inline">
+          <code>dc new mi_app</code>
+          <button onclick="copy('dc new mi_app')">Copiar</button>
+        </div>
+      </div>
+    </div>
+    <div class="install-step">
+      <div class="step-num">3</div>
+      <div class="step-body">
+        <h4>Ejecutar</h4>
+        <div class="code-inline">
+          <code>dc run mi_app/main.dc</code>
+          <button onclick="copy('dc run mi_app/main.dc')">Copiar</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="install-extra">
+    <div class="install-card">
+      <h4>🧩 Extensión VS Code</h4>
+      <p>Busca "DeepCore Lang" en el marketplace de VS Code para syntax highlighting, snippets y Aria integrada.</p>
+    </div>
+    <div class="install-card">
+      <h4>🔑 Activar Aria (opcional)</h4>
+      <p>Agrega tu API key de Anthropic para la versión completa de Aria con Claude como cerebro.</p>
+      <code>export DEEPCORE_API_KEY=sk-ant-...</code>
+    </div>
+  </div>
+</section>
+
+<!-- ROADMAP -->
+<section class="section" id="roadmap">
+  <div class="section-label">Roadmap</div>
+  <h2>El plan hacia 2030</h2>
+  <div class="roadmap">
+    <div class="rm-item rm-done"><div class="rm-dot"></div><div><strong>v0.1 — Intérprete base</strong><br><span>Lexer, parser, evaluador, CLI, Aria, voz</span></div></div>
+    <div class="rm-item rm-active"><div class="rm-dot"></div><div><strong>v0.2 — IDE Visual</strong><br><span>Editor drag & drop, modo sin código</span></div></div>
+    <div class="rm-item"><div class="rm-dot"></div><div><strong>v0.3 — Módulos de industria</strong><br><span>50+ módulos: medicina, finanzas, educación</span></div></div>
+    <div class="rm-item"><div class="rm-dot"></div><div><strong>v0.5 — Colaboración real-time</strong><br><span>Multi-usuario, voice chat, resolución IA de conflictos</span></div></div>
+    <div class="rm-item"><div class="rm-dot"></div><div><strong>v1.0 — Mobile nativo</strong><br><span>iOS y Android desde código DC</span></div></div>
+    <div class="rm-item"><div class="rm-dot"></div><div><strong>2030 — 10M usuarios</strong><br><span>El lenguaje más usado en Latinoamérica</span></div></div>
+  </div>
+</section>
+
+<!-- FREE BANNER -->
+<section class="free-banner">
+  <div class="free-price">$0<small>siempre</small></div>
+  <div>
+    <h3>100% Gratuito — para siempre</h3>
+    <p>Compilador, IDE, Aria Engine, todas las librerías y el motor de voz. Open source bajo licencia MIT.<br>DeepCore Systems cree que programar debe ser accesible para todos.</p>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-brand">Deep<span>Core</span> Lang</div>
+  <p>Creado por Michael Jordan Pozo Andrade · DeepCore Systems · Guayaquil, Ecuador 🇪🇨</p>
+  <p>Licencia MIT · Open Source · <a href="https://github.com/deepcore-systems/deepcore-lang">GitHub</a></p>
+</footer>
+
+<script src="editor.js"></script>
+</body>
+</html>

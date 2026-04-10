@@ -1,0 +1,31 @@
+// ui.dc — Librería UI nativa de DeepCore Lang
+// Componentes visuales: tabla, formulario, gráfico, alerta
+
+fn table(datos: List):
+    // Muestra una tabla con los datos
+    print("[ Tabla UI ]")
+    for fila in datos:
+        print(fila)
+
+fn form(campos: List) → Map:
+    // Genera un formulario y retorna los valores
+    let resultado: Map = {}
+    for campo in campos:
+        let valor: Text = ai.ask("Ingresa {campo}:")
+        resultado[campo] = valor
+    return resultado
+
+fn chart(datos: List, tipo: Text):
+    // Genera un gráfico (barras, líneas, pastel)
+    ai.say("Generando gráfico de {tipo}...")
+
+fn alert(mensaje: Text):
+    // Muestra una alerta al usuario
+    ai.say(mensaje)
+    print("⚠ ALERTA: {mensaje}")
+
+fn modal(titulo: Text, contenido: Text):
+    // Modal de información
+    print("┌── {titulo} ──┐")
+    print("│ {contenido}")
+    print("└────────────────┘")

@@ -1,0 +1,208 @@
+{
+  "Función": {
+    "prefix": "fn",
+    "body": ["fn ${1:nombre}(${2:param}: ${3:Text}) → ${4:Void}:", "\t${0:pass}"],
+    "description": "Definir una función"
+  },
+  "Función con retorno": {
+    "prefix": "fnr",
+    "body": ["fn ${1:nombre}(${2:param}: ${3:Text}) → ${4:Text}:", "\treturn ${0:resultado}"],
+    "description": "Función que retorna un valor"
+  },
+  "App": {
+    "prefix": "app",
+    "body": ["app ${1:MiApp} @target(${2:web, desktop}):", "\tuse UI, DB", "", "\ton start():", "\t\tai.say(\"${1:MiApp} iniciado\")"],
+    "description": "Definir una aplicación"
+  },
+  "Variable": {
+    "prefix": "let",
+    "body": ["let ${1:nombre}: ${2:Text} = ${3:valor}"],
+    "description": "Declarar variable"
+  },
+  "Constante": {
+    "prefix": "const",
+    "body": ["const ${1:NOMBRE}: ${2:Text} = ${3:valor}"],
+    "description": "Declarar constante"
+  },
+  "Clase": {
+    "prefix": "class",
+    "body": [
+      "class ${1:MiClase}:",
+      "\t${2:atributo}: ${3:Text} = \"${4:}\"",
+      "",
+      "\tfn __init__(self, ${5:param}: ${6:Text}):",
+      "\t\tself.${2:atributo} = ${5:param}",
+      "",
+      "\tfn __repr__(self) → Text:",
+      "\t\treturn \"${1:MiClase}({self.${2:atributo}})\""
+    ],
+    "description": "Definir una clase"
+  },
+  "If": {
+    "prefix": "if",
+    "body": ["if ${1:condicion}:", "\t${0:pass}"],
+    "description": "Condicional"
+  },
+  "If-Else": {
+    "prefix": "ife",
+    "body": ["if ${1:condicion}:", "\t${2:pass}", "else:", "\t${0:pass}"],
+    "description": "Condicional con else"
+  },
+  "For": {
+    "prefix": "for",
+    "body": ["for ${1:item} in ${2:lista}:", "\t${0:pass}"],
+    "description": "Bucle for"
+  },
+  "For range": {
+    "prefix": "forr",
+    "body": ["for ${1:i} in rango(${2:10}):", "\t${0:pass}"],
+    "description": "Bucle for con rango"
+  },
+  "While": {
+    "prefix": "while",
+    "body": ["while ${1:condicion}:", "\t${0:pass}"],
+    "description": "Bucle while"
+  },
+  "Try-Catch": {
+    "prefix": "try",
+    "body": [
+      "try:",
+      "\t${1:codigo}",
+      "catch ${2:Error} as ${3:e}:",
+      "\tai.say(\"Error: {${3:e}}\")",
+      "finally:",
+      "\t${0:pass}"
+    ],
+    "description": "Manejo de errores"
+  },
+  "AI say": {
+    "prefix": "say",
+    "body": ["ai.say(\"${0:mensaje}\")"],
+    "description": "Aria dice algo"
+  },
+  "AI ask": {
+    "prefix": "ask",
+    "body": ["let ${1:respuesta}: Text = ai.ask(\"${2:pregunta}\")"],
+    "description": "Aria pregunta al usuario"
+  },
+  "AI chat": {
+    "prefix": "chat",
+    "body": ["let ${1:respuesta}: Text = ai.chat(\"${2:mensaje}\")"],
+    "description": "Chatear con Aria"
+  },
+  "Decorador voice": {
+    "prefix": "@voice",
+    "body": ["@voice \"${1:frase de activación}\""],
+    "description": "Activar función con voz"
+  },
+  "On event": {
+    "prefix": "on",
+    "body": ["on ${1:start}():", "\t${0:pass}"],
+    "description": "Handler de evento"
+  },
+  "Import": {
+    "prefix": "import",
+    "body": ["import ${1:modulo}"],
+    "description": "Importar módulo"
+  },
+  "From import": {
+    "prefix": "from",
+    "body": ["from ${1:modulo} import ${2:funcion}"],
+    "description": "Importar desde módulo"
+  },
+  "Lambda": {
+    "prefix": "lam",
+    "body": ["lambda ${1:x}: ${0:x}"],
+    "description": "Función lambda"
+  },
+  "List comprehension": {
+    "prefix": "lc",
+    "body": ["[${1:x} for ${1:x} in ${2:lista}${3: if ${4:condicion}}]"],
+    "description": "List comprehension"
+  },
+  "DB insert": {
+    "prefix": "dbins",
+    "body": ["DB.tabla(\"${1:tabla}\").insertar(${2:campo}=\"${3:valor}\")"],
+    "description": "Insertar en DB"
+  },
+  "DB query": {
+    "prefix": "dbq",
+    "body": ["let ${1:resultados}: List = DB.tabla(\"${2:tabla}\").todos()"],
+    "description": "Consultar DB"
+  },
+  "Archivo leer": {
+    "prefix": "aleer",
+    "body": ["let ${1:contenido}: Text = Archivo.leer(\"${2:ruta.txt}\")"],
+    "description": "Leer archivo"
+  },
+  "Archivo escribir": {
+    "prefix": "aesc",
+    "body": ["Archivo.escribir(\"${1:ruta.txt}\", ${2:contenido})"],
+    "description": "Escribir archivo"
+  },
+  "JSON parsear": {
+    "prefix": "jsonp",
+    "body": ["let ${1:datos}: Map = JSON.parsear(${2:texto})"],
+    "description": "Parsear JSON"
+  },
+  "UI tabla": {
+    "prefix": "uitabla",
+    "body": ["UI.tabla(${1:datos}, columnas=[${2:\"Col1\", \"Col2\"}])"],
+    "description": "Mostrar tabla"
+  },
+  "UI menu": {
+    "prefix": "uimenu",
+    "body": ["let ${1:opcion}: Int = UI.menu([${2:\"Opción 1\", \"Opción 2\"}], \"${3:Título}\")"],
+    "description": "Mostrar menú"
+  },
+  "Hola Mundo": {
+    "prefix": "hello",
+    "body": [
+      "// Mi primer programa en DeepCore Lang",
+      "",
+      "fn saludar(nombre: Text):",
+      "\tai.say(\"¡Hola, {nombre}! Bienvenido a DeepCore Lang.\")",
+      "",
+      "let nombre: Text = ai.ask(\"¿Cómo te llamas?\")",
+      "saludar(nombre)"
+    ],
+    "description": "Programa Hola Mundo"
+  },
+  "Clase con herencia": {
+    "prefix": "classh",
+    "body": [
+      "class ${1:MiClase}(${2:ClaseBase}):",
+      "\t${3:atributo}: ${4:Text} = \"\"",
+      "",
+      "\tfn __init__(self, ${5:param}: ${4:Text}):",
+      "\t\tself.${3:atributo} = ${5:param}",
+      "",
+      "\tfn metodo(self) → ${6:Void}:",
+      "\t\t${0:pass}"
+    ],
+    "description": "Clase con herencia"
+  },
+  "App completa": {
+    "prefix": "appfull",
+    "body": [
+      "app ${1:MiApp} @target(web, desktop):",
+      "\tuse UI, DB, Archivo",
+      "",
+      "\tlet datos: List = []",
+      "",
+      "\tfn inicializar():",
+      "\t\tai.say(\"Inicializando ${1:MiApp}...\")",
+      "",
+      "\tfn procesar(entrada: Text) → Text:",
+      "\t\treturn entrada.mayusculas()",
+      "",
+      "\ton start():",
+      "\t\tinicializar()",
+      "\t\tai.say(\"${1:MiApp} listo\")",
+      "",
+      "\ton error:",
+      "\t\tai.say(\"Error detectado: {error}\")"
+    ],
+    "description": "App completa con eventos"
+  }
+}

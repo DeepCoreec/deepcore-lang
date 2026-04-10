@@ -1,0 +1,183 @@
+#!/usr/bin/env python3
+"""
+dc — CLI principal de DeepCore Lang
+Uso: dc run app.dc | dc repl | dc compile app.dc | dc new mi_app
+"""
+import sys
+import os
+
+# Agregar directorio raíz al path
+_ROOT = os.path.dirname(os.path.abspath(__file__))
+sys.path.insert(0, _ROOT)
+
+try:
+    import click
+    HAS_CLICK = True
+except ImportError:
+    HAS_CLICK = False
+
+
+def get_api_key():
+    return os.environ.get('DEEPCORE_API_KEY') or os.environ.get('ANTHROPIC_API_KEY')
+
+
+def _run(file, voice, api_key, elevenlabs):
+    from interpreter.runtime import DeepCoreRuntime
+    rt = DeepCoreRuntime(
+        api_key=api_key or get_api_key(),
+        voice_enabled=voice,
+        elevenlabs_key=elevenlabs,
+    )
+    sys.exit(rt.run_file(file))
+
+
+def _repl(voice, api_key, elevenlabs):
+    from interpreter.runtime import DeepCoreRuntime
+    rt = DeepCoreRuntime(
+        api_key=api_key or get_api_key(),
+        voice_enabled=voice,
+        elevenlabs_key=elevenlabs,
+    )
+    rt.start_repl()
+
+
+def _compile(file, output):
+    from interpreter.compiler import compile_file
+    out = compile_file(file, output)
+    print(f'✅ Compilado → {out}')
+
+
+def _new(name):
+    import os
+    os.makedirs(name, exist_ok=True)
+    # main.dc
+    main_dc = f"""// {name} — App DeepCore Lang
+// Creado por DeepCore Systems
+
+app {name} @target(web, desktop):
+    on start():
+        ai.say("¡{name} iniciado!")
+        print("Hola desde {name}")
+"""
+    with open(os.path.join(name, 'main.dc'), 'w', encoding='utf-8') as f:
+        f.write(main_dc)
+    # README
+    readme = f'# {name}\n\nProyecto DeepCore Lang.\n\n## Ejecutar\n\n```bash\ndc run main.dc\n```\n'
+    with open(os.path.join(name, 'README.md'), 'w', encoding='utf-8') as f:
+        f.write(readme)
+    print(f'✅ Proyecto "{name}" creado!')
+    print(f'   cd {name}')
+    print(f'   dc run main.dc')
+
+
+def _install(package):
+    import subprocess
+    print(f'Instalando paquete DC: {package}...')
+    subprocess.run([sys.executable, '-m', 'pip', 'install', package])
+
+
+def _deploy(file):
+    from interpreter.runtime import DeepCoreRuntime
+    rt = DeepCoreRuntime(api_key=get_api_key())
+    print(f'🚀 Desplegando {file}...')
+    rt.run_file(file)
+
+
+if HAS_CLICK:
+    @click.group()
+    @click.version_option('0.1.0', prog_name='DeepCore Lang')
+    def cli():
+        """DeepCore Lang — El lenguaje del futuro · deepcore.ec"""
+        pass
+
+    @cli.command()
+    @click.argument('file')
+    @click.option('--voice', '-v', is_flag=True, help='Activar modo voz')
+    @click.option('--api-key', envvar='DEEPCORE_API_KEY', help='API key de Aria/Claude')
+    @click.option('--elevenlabs', envvar='ELEVENLABS_KEY', help='API key ElevenLabs (voz premium)')
+    def run(file, voice, api_key, elevenlabs):
+        """Ejecuta un archivo .dc"""
+        _run(file, voice, api_key, elevenlabs)
+
+    @cli.command()
+    @click.option('--voice', '-v', is_flag=True, help='Activar modo voz')
+    @click.option('--api-key', envvar='DEEPCORE_API_KEY')
+    @click.option('--elevenlabs', envvar='ELEVENLABS_KEY')
+    def repl(voice, api_key, elevenlabs):
+        """Inicia el REPL interactivo"""
+        _repl(voice, api_key, elevenlabs)
+
+    @cli.command()
+    @click.argument('file')
+    @click.option('--output', '-o', default=None, help='Archivo de salida .py')
+    def compile(file, output):
+        """Transpila .dc a Python"""
+        _compile(file, output)
+
+    @cli.command()
+    @click.argument('name')
+    def new(name):
+        """Crea un nuevo proyecto DeepCore Lang"""
+        _new(name)
+
+    @cli.command()
+    @click.argument('package')
+    def install(package):
+        """Instala un paquete DC"""
+        _install(package)
+
+    @cli.command()
+    @click.argument('file')
+    def deploy(file):
+        """Despliega la app"""
+        _deploy(file)
+
+    if __name__ == '__main__':
+        cli()
+
+else:
+    # Fallback sin click
+    def main():
+        args = sys.argv[1:]
+        if not args:
+            print('DeepCore Lang v0.1.0 — dc <comando> [opciones]')
+            print('Comandos: run, repl, compile, new, install, deploy')
+            print('Instala click para mejor experiencia: pip install click')
+            return
+
+        cmd  = args[0]
+        rest = args[1:]
+        voice   = '--voice' in rest or '-v' in rest
+        api_key = os.environ.get('DEEPCORE_API_KEY')
+
+        if cmd == 'run':
+            if not rest:
+                print('Uso: dc run archivo.dc [--voice]')
+                return
+            _run(rest[0], voice, api_key, None)
+        elif cmd == 'repl':
+            _repl(voice, api_key, None)
+        elif cmd == 'compile':
+            if not rest:
+                print('Uso: dc compile archivo.dc')
+                return
+            _compile(rest[0], None)
+        elif cmd == 'new':
+            if not rest:
+                print('Uso: dc new nombre_proyecto')
+                return
+            _new(rest[0])
+        elif cmd == 'install':
+            if not rest:
+                print('Uso: dc install paquete')
+                return
+            _install(rest[0])
+        elif cmd == 'deploy':
+            if not rest:
+                print('Uso: dc deploy archivo.dc')
+                return
+            _deploy(rest[0])
+        else:
+            print(f'Comando desconocido: {cmd}')
+
+    main()

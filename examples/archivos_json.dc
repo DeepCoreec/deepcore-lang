@@ -1,0 +1,151 @@
+// archivos_json.dc — Manejo de archivos y JSON
+// DeepCore Systems · Guayaquil, Ecuador
+
+// ── Demo de archivos ──────────────────────────────────────────────────────────
+
+fn demo_archivos():
+    UI.titulo("Manejo de Archivos")
+
+    // Escribir un archivo
+    let contenido: Text = """Hola desde DeepCore Lang!
+Este es un archivo de texto creado con código DC.
+Fecha: {Tiempo.ahora()}
+Versión: 2.0
+"""
+    Archivo.escribir("demo.txt", contenido)
+    ai.say("Archivo 'demo.txt' creado")
+
+    // Leer el archivo
+    let texto: Text = Archivo.leer("demo.txt")
+    print("Contenido leído:")
+    print(texto)
+
+    // Agregar más contenido
+    Archivo.agregar("demo.txt", "\nLínea agregada después.")
+
+    // Leer líneas
+    let lineas: List = Archivo.lineas("demo.txt")
+    print("Total de líneas: {longitud(lineas)}")
+    print("Primera línea: {lineas[0]}")
+
+    // Verificar existencia
+    print("¿Existe demo.txt? {Archivo.existe('demo.txt')}")
+    print("¿Existe noexiste.txt? {Archivo.existe('noexiste.txt')}")
+
+    // Tamaño
+    print("Tamaño: {Archivo.tamaño('demo.txt')} bytes")
+
+    // Limpiar
+    Archivo.eliminar("demo.txt")
+    ai.say("Archivo eliminado")
+
+// ── Demo de JSON ──────────────────────────────────────────────────────────────
+
+fn demo_json():
+    UI.titulo("Manejo de JSON")
+
+    // Crear datos
+    let usuarios: List = [
+        {"id": 1, "nombre": "Ana López", "edad": 28, "activo": True},
+        {"id": 2, "nombre": "Carlos Ruiz", "edad": 34, "activo": True},
+        {"id": 3, "nombre": "María Paz", "edad": 25, "activo": False},
+    ]
+
+    let config: Map = {
+        "app": "DeepCore Demo",
+        "version": "2.0",
+        "usuarios": longitud(usuarios),
+        "timestamp": Tiempo.ahora()
+    }
+
+    // Serializar a JSON
+    let json_texto: Text = JSON.texto(usuarios, bonito=True)
+    print("JSON generado:")
+    print(json_texto)
+
+    // Guardar en archivo
+    JSON.escribir_archivo("usuarios.json", usuarios, bonito=True)
+    JSON.escribir_archivo("config.json", config, bonito=True)
+    ai.say("Archivos JSON guardados")
+
+    // Leer desde archivo
+    let cargados: List = JSON.leer_archivo("usuarios.json")
+    print("Usuarios cargados: {longitud(cargados)}")
+
+    // Filtrar datos
+    let activos: List = [u for u in cargados if u["activo"]]
+    ai.say("Usuarios activos: {longitud(activos)}")
+    for u in activos:
+        print("  - {u['nombre']} (edad: {u['edad']})")
+
+    // Modificar y guardar
+    for u in cargados:
+        u["procesado"] = True
+    JSON.escribir_archivo("usuarios_procesados.json", cargados)
+
+    // Parsear string JSON
+    let json_str: Text = '{"clave": "valor", "numero": 42, "lista": [1, 2, 3]}'
+    let datos: Map = JSON.parsear(json_str)
+    print("\nParseado desde string:")
+    print("clave: {datos['clave']}")
+    print("numero: {datos['numero']}")
+    print("lista: {datos['lista']}")
+
+    // Limpiar archivos demo
+    Archivo.eliminar("usuarios.json")
+    Archivo.eliminar("config.json")
+    Archivo.eliminar("usuarios_procesados.json")
+    ai.say("Archivos de demo eliminados")
+
+// ── Demo base de datos simple ─────────────────────────────────────────────────
+
+fn demo_db():
+    UI.titulo("Base de Datos Simple")
+
+    let db: DB = DB
+    db.conectar("tienda.db.json")
+
+    let productos: _TableObj = db.tabla("productos")
+
+    // Insertar productos
+    productos.insertar(nombre="Laptop", precio=899.99, stock=10, categoria="electronica")
+    productos.insertar(nombre="Mouse", precio=15.50, stock=50, categoria="accesorios")
+    productos.insertar(nombre="Teclado", precio=35.00, stock=30, categoria="accesorios")
+    productos.insertar(nombre="Monitor", precio=299.99, stock=8, categoria="electronica")
+    productos.insertar(nombre="USB Hub", precio=12.00, stock=25, categoria="accesorios")
+
+    // Consultar todos
+    let todos: List = productos.todos()
+    ai.say("Total de productos: {longitud(todos)}")
+
+    // Filtrar por categoría
+    let electronicos: List = productos.buscar(categoria="electronica")
+    print("Electrónica ({longitud(electronicos)} items):")
+    for p in electronicos:
+        print("  {p['nombre']:15} ${p['precio']}")
+
+    // Buscar uno
+    let mouse: Map = productos.primero(nombre="Mouse")
+    if mouse:
+        print("Mouse encontrado: {mouse}")
+
+    // Actualizar stock
+    productos.actualizar({"nombre": "Laptop"}, {"stock": 8})
+    ai.say("Stock de Laptop actualizado")
+
+    // Contar
+    print("Total accesorios: {productos.contar(categoria='accesorios')}")
+
+    // Valor total de inventario
+    let valor_total: Float = sumar([p["precio"] * p["stock"] for p in todos])
+    print("Valor total inventario: ${redondear(valor_total, 2)}")
+
+    db.guardar()
+    Archivo.eliminar("tienda.db.json")
+
+// Ejecutar demos
+demo_archivos()
+demo_json()
+demo_db()
+
+ai.say("¡Archivos, JSON y base de datos funcionando a la perfección!")

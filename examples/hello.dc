@@ -1,0 +1,12 @@
+// hello.dc — Hola Mundo en DeepCore Lang
+// DeepCore Systems · Guayaquil, Ecuador
+
+let nombre: Text = "DeepCore"
+let version: Float = 0.1
+
+fn saludar(nombre: Text) → Text:
+    return "¡Hola desde {nombre}!"
+
+let mensaje: Text = saludar(nombre)
+ai.say(mensaje)
+print("Versión: {version}")
